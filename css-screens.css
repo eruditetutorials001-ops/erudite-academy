@@ -287,3 +287,78 @@ body.tb .zfc .on{border-color:#1d4ed8;background:linear-gradient(180deg,#2f6df0,
 /* tab screens: no brown or gold gradient text; navy name on the light bar, white headline on the blue banner, both in Inktrap */
 body.tb .ztbar .ztr b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#06133f!important;-webkit-text-fill-color:#06133f!important;font-family:var(--lpf)!important;font-weight:700}
 body.tb .hbn h2{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:var(--lpf)!important;font-weight:800;text-shadow:none}
+
+/* ===== question page (Answer screen) and Me tab: same blue/green look as Home. Wrappers .qpg and .mep come from js-home.js and js-profile.js, so these rules also work if the page is not flagged body.tb ===== */
+.qpg,.mep{--bd:Figtree,Montserrat,system-ui,sans-serif}
+body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-gradient(120% 50% at 100% 0,#dde8fb 0,#dde8fb00 62%),linear-gradient(180deg,#fff 0,#f1f5fb 48%,#e3eaf5 100%);background-repeat:no-repeat;background-attachment:fixed;color:#0a1a45;font-family:Figtree,Montserrat,system-ui,sans-serif}
+/* shared buttons and cards inside these two screens */
+.qpg .go,.mep .go,.pbx .go{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;min-height:52px;margin:12px 0;padding:0 14px;border:0;border-radius:14px;background:linear-gradient(180deg,#2f6df0,#1d4ed8);color:#fff;font:600 15px var(--lpf);text-decoration:none;box-shadow:0 8px 18px #1d4ed84d}
+.qpg .go:disabled,.mep .go:disabled{opacity:.45;box-shadow:none}
+.qpg .go.alt{background:#fff;color:#b42318;border:1.5px solid #f0c4c0;box-shadow:none}
+.qpg .card,.mep .card{border:1px solid #dfe7f3;border-radius:20px;background:linear-gradient(180deg,#fff,#f6f9fd);box-shadow:0 10px 26px #0d3fb812}
+.qpg .mu,.mep .mu{color:#4a5a84}
+.qpg .er,.mep .er{margin:8px 2px 0;color:#b42318;font:600 13px var(--bd)}
+/* question page */
+.qpg .sm.hm{display:inline-flex;align-items:center;margin:14px 0 10px;padding:12px 16px;border:1.5px solid #cfdcf3;border-radius:14px;background:linear-gradient(180deg,#fff,#f4f7fc);color:#0a1a45;font:600 13.5px var(--bd);box-shadow:0 6px 16px #0d3fb814}
+.qpg .qbd.full{font-size:16px;line-height:1.55}
+.qpg .gate{padding:14px;margin:14px 0 4px}
+.qpg .gate textarea{display:block;width:100%;box-sizing:border-box;min-height:120px;padding:13px 14px;border:1.5px solid #cfdcf3;border-radius:14px;background:#fff;color:#06133f;font:500 16px/1.45 var(--bd);resize:vertical}
+.qpg .gate textarea::placeholder{color:#8a97b8}
+.qpg .gate textarea:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 4px #2563eb26}
+.qpg .gate .go{margin:12px 0 0}
+.qpg .qt1 .x{flex:none;height:auto;min-width:0;margin:0;padding:8px 13px;border:1px solid #f0c4c0;border-radius:99px;background:#fff5f4;color:#b42318;font:700 12.5px var(--bd)}
+.hav{font:700 14px var(--lpf)}
+.qch{background:#e3ecff;color:#1d4ed8}
+.qch.has{background:#dcf5e8;color:#0b7a4f}
+.qan{min-height:40px;padding:0 16px;border-radius:12px;background:linear-gradient(180deg,#2f6df0,#1d4ed8);color:#fff;font:600 13.5px var(--lpf);box-shadow:0 6px 14px #1d4ed84d}
+/* Me tab: title, cover, photo, name */
+.me-t i{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-radius:14px;box-shadow:0 6px 14px #1d4ed84d}
+.me-t b{font:700 22px var(--lpf);letter-spacing:-.01em;color:#06133f}
+.cv{height:150px;border-radius:22px;background-color:#1238c8;background-image:radial-gradient(circle at 88% 8%,#7a9bff52 0,#4a72f500 52%),linear-gradient(155deg,#2250e6 0,#1238c8 46%,#0a2386 100%);background-size:cover;background-position:center;box-shadow:0 14px 28px #0a238040}
+.cv button{background:#fff;color:#06133f;padding:10px 16px;font:600 13px var(--lpf);box-shadow:0 8px 18px #06133f40}
+.av{border:4px solid #fff;background:linear-gradient(135deg,#3b82f6,#1d4ed8);background-size:cover;background-position:center;color:#fff;font:700 30px var(--lpf);box-shadow:0 8px 20px #0d3fb833}
+.av button{background:#0e8556;border:3px solid #fff;color:#fff}
+.mn{margin:12px 0 2px 2px;font:700 24px var(--lpf);letter-spacing:-.02em;color:#06133f}
+.pem{margin:0 0 16px 2px;color:#4a5a84;font:500 13.5px var(--bd)}
+/* contact visibility card */
+.pc{padding:16px;border:1px solid #dfe7f3;border-radius:22px;background:linear-gradient(180deg,#fff,#f6f9fd);box-shadow:0 10px 26px #0d3fb812}
+.pc>b{font:700 18px var(--lpf);letter-spacing:-.01em;color:#06133f}
+.pc>p{margin:6px 0 10px;color:#4a5a84;font:500 13px/1.45 var(--bd)}
+.pr{border-top:1px solid #e6ecf6}
+.pr b{font:700 14.5px var(--bd);color:#06133f}
+.pr small{color:#4a5a84}
+.sw{background:#cfd8ea}
+.sw.on{background:#0e8556}
+.pv{min-height:50px;margin-top:8px;padding:0 14px;border:1.5px solid #cfdcf3;border-radius:14px;background:linear-gradient(180deg,#fff,#f4f7fc);color:#0a1a45;font:600 14px var(--lpf);box-shadow:0 6px 16px #0d3fb814}
+/* list rows (Edit profile, Contact us, Complaint, Install, Log out) */
+.pl2{margin-top:10px;padding:12px 14px;border:1px solid #dfe7f3;border-radius:18px;background:linear-gradient(180deg,#fff,#f6f9fd);color:#06133f;font:600 15.5px var(--lpf);box-shadow:0 8px 20px #0d3fb810}
+.pl2>svg{box-sizing:content-box;width:22px;height:22px;padding:10px;border-radius:13px;background:#e3ecff;color:#1d4ed8}
+.pl2 .ch{color:#7b88a8;font-size:22px}
+.pl2.rd{border-color:#f0c4c0;background:#fff5f4;color:#b42318;box-shadow:none}
+.pl2.rd>svg{background:#fde7e5;color:#b42318}
+/* "See how others view my profile" popup */
+.pov{background:#06133f8c;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pbx{padding:18px;border-radius:24px;background:linear-gradient(180deg,#fff,#f6f9fd);box-shadow:0 24px 54px #06133f55}
+.pbx .cv{height:96px;border-radius:18px}
+.pbx .mn{color:#06133f}
+.pbx .bdg{display:inline-block;margin:6px 0 4px 2px;padding:5px 12px;border-radius:99px;background:#dcf5e8;color:#0b7a4f;font:700 12px var(--bd)}
+.pvl{font:600 14.5px var(--bd);color:#06133f}
+.pvl small{color:#4a5a84}
+.pvl.h{color:#8a97b8}
+/* Edit profile form */
+.mep .lk{display:inline-flex;align-items:center;margin:14px 0 6px;padding:12px 16px;border:1.5px solid #cfdcf3;border-radius:14px;background:linear-gradient(180deg,#fff,#f4f7fc);color:#0a1a45;font:600 13.5px var(--bd);box-shadow:0 6px 16px #0d3fb814}
+.pse{margin:26px 2px 2px;font:700 12px var(--lpf);letter-spacing:.14em;text-transform:uppercase;color:#1d4ed8}
+.mep .sl{display:block;margin:18px 2px 8px;font:700 13.5px var(--bd);color:#2c3d6e;text-transform:none;letter-spacing:0}
+.mep .sf{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #cfdcf3;border-radius:14px;background:#fff;color:#06133f;font:500 16px var(--bd)}
+.mep .sf::placeholder{color:#8a97b8}
+.mep .sf:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 4px #2563eb26}
+.mep .sf:disabled{background:#eef2fa;color:#6b7aa0}
+.pnote{margin:8px 2px 0;color:#4a5a84;font:500 12.5px/1.5 var(--bd)}
+.pcnt{color:#4a5a84}
+.psh{margin:12px 2px 8px;font:700 16px var(--lpf);color:#06133f}
+.psh em{border:1px solid #dfe7f3;background:#fff;color:#4a5a84;font:700 12px var(--bd);font-style:normal}
+.psr{border:1.5px solid #dfe7f3;border-radius:16px;background:linear-gradient(180deg,#fff,#f6f9fd);color:#06133f;font:600 15.5px var(--bd)}
+.psr i{border:2px solid #b8c6e4}
+.psr.on{border-color:#1d4ed8;background:#eef4ff}
+.psr.on i{background:#1d4ed8;border-color:#1d4ed8}
+.hqh h3.hh{margin:6px 2px;font:700 19px/1.2 var(--lpf);letter-spacing:-.01em;color:#06133f}
