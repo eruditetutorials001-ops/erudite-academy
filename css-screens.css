@@ -362,3 +362,18 @@ body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-g
 .psr.on{border-color:#1d4ed8;background:#eef4ff}
 .psr.on i{background:#1d4ed8;border-color:#1d4ed8}
 .hqh h3.hh{margin:6px 2px;font:700 19px/1.2 var(--lpf);letter-spacing:-.01em;color:#06133f}
+
+/* ===== new logo: blue gradient circle with a white e (redrawn as a vector). --logo is used everywhere the old "E" tile appeared: landing, log in / sign-up / contact screens, welcome, loading screen ===== */
+:root{--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='14.64' y1='14.64' x2='85.36' y2='85.36' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3CclipPath id='gc'%3E%3Ccircle cx='50' cy='50' r='50'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Cpath d='M-6.819 75.587 L20.358 59.897 A31.25 31.25 0 0 1 34.375 22.937 A31.25 31.25 0 0 1 79.642 40.103 L37.816 64.251 A18.75 18.75 0 0 0 59.375 66.238 L113.069 35.238 L119.319 46.063 L65.625 77.063 A31.25 31.25 0 0 1 26.608 70.722 L-0.569 86.413 Z M31.566 53.426 A18.75 18.75 0 0 1 62.184 35.749 Z' fill='%23fff' fill-rule='evenodd' clip-path='url(%23gc)'/%3E%3C/svg%3E")}
+.lp-lg,.su .slg,.ztbar .lg{display:block;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:0;background:var(--logo) center/contain no-repeat;color:transparent;font-size:0;line-height:0;box-shadow:none;filter:drop-shadow(0 4px 8px #1d4ed84d)}
+.ztbar .lg{width:34px;height:34px}
+.wel .lp-lg{width:76px;height:76px;margin:0 auto 24px;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 20px #1d4ed84d)}
+/* loading screen: blue header, logo on a white tile */
+.ldh{background:linear-gradient(155deg,#2250e6 0,#1238c8 46%,#0a2386 100%);color:#fff}
+.ldh .lbb{border-color:#ffffff59;background:#ffffff1f;color:#fff}
+.ldi{width:72px;height:72px;margin:22px auto 14px;padding:0;border-radius:22px;background:var(--logo) center/60% no-repeat #fff;box-shadow:0 12px 26px #06133f55}
+.ldi i{display:none}
+.ldh b{font:700 18px var(--lpf);letter-spacing:-.01em}
+.ldh span{color:#c9d7fb}
+.ldp{background:#ffffff40}.ldp s{background:#fff}
+.ldv .sk{background:linear-gradient(90deg,#e6edf8 25%,#f4f7fc 50%,#e6edf8 75%);background-size:200% 100%}
