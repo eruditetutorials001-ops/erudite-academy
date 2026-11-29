@@ -1,5 +1,5 @@
-const V="erudite-v4",SHELL=["/","/icon-192.png?v=2","/icon-512.png?v=2","/manifest.json"],
-ASSETS=["/css-base.css","/css-quiz-page.css","/css-screens.css","/css-exam.css","/css-results.css","/css-notify.css","/js-config.js","/js-state.js","/js-auth.js","/js-quiz-list.js","/js-follow-gate.js","/js-quiz-page.js","/js-exam.js","/js-results.js","/js-leaderboard.js","/js-corrections.js","/js-tutor.js","/js-quiz-maker.js","/js-profile.js","/js-home.js","/js-challenge.js","/js-notify.js","/js-app.js","/badge-96.png"];
+const V="erudite-v5",SHELL=["/","/icon-192.png?v=2","/icon-512.png?v=2","/manifest.json"],
+ASSETS=["/css-base.css","/css-quiz-page.css","/css-screens.css","/css-exam.css","/css-results.css","/css-notify.css","/js-config.js","/js-state.js","/js-auth.js","/js-quiz-list.js","/js-follow-gate.js","/js-quiz-page.js","/js-exam.js","/js-results.js","/js-leaderboard.js","/js-corrections.js","/js-tutor.js","/js-quiz-maker.js","/js-profile.js","/js-home.js","/js-challenge.js","/js-notify.js","/js-app.js","/badge-96.png?v=2"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Network first, so new versions always load; the cache is only the offline fallback.
@@ -22,7 +22,7 @@ self.addEventListener("push",e=>{
     self.registration.showNotification(d.t||"Erudite Academy",{
       body:d.b||"You have a new notification.",
       icon:"/icon-192.png?v=2",
-      badge:"/badge-96.png",
+      badge:"/badge-96.png?v=2",
       tag:n?"ea-"+n:"ea",
       data:{n}
     }),
