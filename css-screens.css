@@ -395,3 +395,5 @@ body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-g
 .spx i{display:block;margin-top:26px;width:30px;height:30px;border:4px solid #dbe6fb;border-top-color:#1d4ed8;border-radius:50%;animation:spxr .9s linear infinite}
 @keyframes spxr{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spx i{animation-duration:2.4s}}
+/* second layer for the name gradient: beats any older heading style */
+html body .mep h2.mn,html body .pbx h2.mn{background:linear-gradient(90deg,#050d2e 0,#1d4ed8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
