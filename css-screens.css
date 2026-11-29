@@ -384,3 +384,14 @@ body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-g
 .gate input::placeholder{color:#8a97b8;font-weight:600}
 .gate input:focus,.gate #ac:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 4px #2563eb26}
 .mep .gate{padding:16px;margin:10px 0}
+/* Me tab name: black-to-blue gradient text (overrides the old brown/yellow one) */
+.mn{display:block;width:fit-content;max-width:100%;line-height:1.2;background:linear-gradient(90deg,#050d2e 0,#1d4ed8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* opening splash: pale background, logo tile, black-to-blue title, blue spinner */
+.splash{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#fff 0,#f1f5fb 55%,#e3eaf5 100%)!important}
+.spx{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+.spx img{display:block;width:92px;height:92px;border-radius:26px;box-shadow:0 16px 34px #1d4ed833}
+.spx b{display:block;width:fit-content;margin-top:22px;font:700 28px/1.2 var(--lpf);letter-spacing:-.01em;background:linear-gradient(90deg,#050d2e 0,#1d4ed8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.spx small{margin-top:8px;font:500 15px var(--bd);color:#4a5a84}
+.spx i{display:block;margin-top:26px;width:30px;height:30px;border:4px solid #dbe6fb;border-top-color:#1d4ed8;border-radius:50%;animation:spxr .9s linear infinite}
+@keyframes spxr{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spx i{animation-duration:2.4s}}
