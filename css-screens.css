@@ -397,3 +397,9 @@ body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-g
 @media (prefers-reduced-motion:reduce){.spx i{animation-duration:2.4s}}
 /* second layer for the name gradient: beats any older heading style */
 html body .mep h2.mn,html body .pbx h2.mn{background:linear-gradient(90deg,#050d2e 0,#1d4ed8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+/* compact Home header: Premium class card with greeting and one WhatsApp enrol button */
+.hbn{margin:2px 0 12px;padding:14px 16px 16px;border-radius:22px}
+.hbn small{margin:0 0 6px}
+.hbn h2{margin:0 0 13px;font-size:clamp(18px,5.2vw,21px);line-height:1.25;letter-spacing:-.01em}
+.hbe{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:#06133f;font:600 14px var(--lpf);text-decoration:none;box-shadow:0 8px 18px #06133f40}
+.hbe svg{flex:none;color:#1d4ed8}
