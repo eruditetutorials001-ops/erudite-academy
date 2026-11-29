@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Erudite Academy",
-  "short_name": "Erudite",
+  "short_name": "Erudite Academy",
   "description": "Erudite Academy: UTME practice quizzes, results and leaderboard.",
   "start_url": "/",
   "scope": "/",

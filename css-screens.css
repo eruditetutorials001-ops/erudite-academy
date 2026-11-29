@@ -377,3 +377,10 @@ body:has(.qpg),body:has(.mep){background-color:#eef3fb;background-image:radial-g
 .ldh span{color:#c9d7fb}
 .ldp{background:#ffffff40}.ldp s{background:#fff}
 .ldv .sk{background:linear-gradient(90deg,#e6edf8 25%,#f4f7fc 50%,#e6edf8 75%);background-size:200% 100%}
+/* access-code box (Me tab and locked quizzes) */
+.gate .ql{margin:0 0 6px;font:700 12px var(--lpf);letter-spacing:.14em;text-transform:uppercase;color:#1d4ed8}
+.gate .q{margin:0 0 12px;color:#06133f;font:600 15px/1.45 var(--bd)}
+.gate input,.gate #ac{display:block;width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #cfdcf3;border-radius:14px;background:#fff;color:#06133f;font:700 16px var(--bd);letter-spacing:.06em}
+.gate input::placeholder{color:#8a97b8;font-weight:600}
+.gate input:focus,.gate #ac:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 4px #2563eb26}
+.mep .gate{padding:16px;margin:10px 0}
