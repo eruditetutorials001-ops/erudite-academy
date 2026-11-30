@@ -1,0 +1,75 @@
+{
+  "n": 1,
+  "title": "Dusk",
+  "pages": "5-9",
+  "summary": [
+    "The novel opens at Stardom Schools during the morning assembly. Mr. Bepo Adewale, the school's principal, behaves unusually as he approaches the podium. Unlike his usual confident self, he appears troubled and struggles to address the gathering.",
+    "As Bepo attempts to deliver his speech, he suddenly breaks down in tears. His unexpected behaviour shocks both students and teachers, who cannot understand what has happened to their usually cheerful principal.",
+    "Mrs. Grace Apeh, the Vice Principal, quickly takes control of the situation. She instructs the Chemistry teacher to conclude the assembly and escorts Bepo to his office with the assistance of Mrs. Titi, the school nurse.",
+    "Despite several attempts by the staff to comfort him, Bepo remains deeply distressed. He repeatedly cries out, saying 'Oluwa gba mi o!', meaning 'God, save me!' However, he does not provide a clear explanation for his condition.",
+    "Concerned about the incident, Mrs. Apeh contacts Mrs. Ibidun Gloss, the Managing Director of Stardom Schools. The MD arrives and reflects on Bepo's long years of dedication and important contributions to the school's success. She becomes worried about his sudden emotional breakdown and its possible effect on the school's reputation.",
+    "The MD involves Mr. Ope Wande, a physics teacher who is also a pastor, to counsel Bepo. Wande suggests contacting Bepo's wife, who lives in London with their children, as his family situation might be connected to his distress.",
+    "Eventually, Mrs. Gloss decides that Bepo should return home under the supervision of Mrs. Beke Egbin, the school's guidance counsellor, so that he can receive appropriate professional attention. She also insists that the incident should be handled discreetly while the school continues its normal activities."
+  ],
+  "keyEvents": [
+    "Bepo Adewale breaks down in tears during the morning assembly at Stardom Schools.",
+    "Mrs. Grace Apeh takes charge of the assembly and escorts Bepo to his office.",
+    "The school nurse, Mrs. Titi, assists Bepo after his breakdown.",
+    "Bepo repeatedly cries out 'Oluwa gba mi o!' without explaining his condition.",
+    "Mrs. Apeh informs the Managing Director, Mrs. Ibidun Gloss, about the incident.",
+    "Mr. Ope Wande is invited to counsel Bepo and suggests contacting his wife in London.",
+    "The MD arranges for Bepo to go home under the care of Mrs. Beke Egbin."
+  ],
+  "characters": [
+    {
+      "name": "Mr. Bepo Adewale",
+      "note": "The principal of Stardom Schools and the central character. He is usually confident and dedicated but experiences an unexpected emotional breakdown during assembly."
+    },
+    {
+      "name": "Mrs. Grace Apeh",
+      "note": "The Vice Principal who takes charge of the assembly and helps manage Bepo's condition."
+    },
+    {
+      "name": "Mrs. Ibidun Gloss",
+      "note": "The Managing Director of Stardom Schools. She is concerned about Bepo's welfare and the school's reputation."
+    },
+    {
+      "name": "Mrs. Titi",
+      "note": "The school nurse who assists Bepo after his breakdown."
+    },
+    {
+      "name": "Mr. Ope Wande",
+      "note": "A physics teacher and pastor who is invited to counsel Bepo."
+    },
+    {
+      "name": "Mrs. Beke Egbin",
+      "note": "The school's guidance counsellor who accompanies Bepo home."
+    },
+    {
+      "name": "Seri",
+      "note": "Bepo's wife, who lives in London with their children and is suggested as someone who might help explain his distress."
+    }
+  ],
+  "themes": [
+    {
+      "title": "Mental Health",
+      "note": "Bepo's unexpected emotional breakdown highlights the importance of recognising psychological distress and seeking appropriate professional assistance."
+    },
+    {
+      "title": "Leadership and Responsibility",
+      "note": "The actions of Mrs. Apeh and Mrs. Gloss demonstrate the responsibilities involved in managing an institution during an unexpected crisis."
+    },
+    {
+      "title": "Family Relationships",
+      "note": "The suggestion to contact Bepo's wife introduces the possibility that family circumstances may be connected to his emotional condition."
+    },
+    {
+      "title": "Dedication to Service",
+      "note": "The MD's reflections on Bepo's years of commitment show how important his contributions have been to Stardom Schools."
+    },
+    {
+      "title": "Compassion and Concern",
+      "note": "The efforts of the staff to comfort Bepo demonstrate the importance of supporting colleagues during difficult circumstances."
+    }
+  ]
+}
