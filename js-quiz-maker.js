@@ -112,3 +112,11 @@ row={id,title:t,subject:nm,sub:nm+" · "+qs.length+" questions · "+fTime(secs),
 const r=await sb.from("quizzes").upsert(row);if(r.error)return e("Could not save. "+(/meta/.test(r.error.message)?"Run the new SQL line in Supabase first. ":"")+r.error.message);
 delete QC[id];await loadList();await loadAdmin();v="admin";adT="mk";draw();drDel(E);mkDirty=0;toast(fb?"Saved ✓ (storage not set up yet)":"Quiz saved ✓")}
 const mkMark=e=>{if(v=="maker"&&!(e&&e.target&&e.target.id=="csvf")){mkDirty=1;clearTimeout(dt);dt=setTimeout(drPut,900)}};
+/* quiz maker: small side arrow that jumps down to Save quiz (shows only while Save is below the screen) */
+(function(){let b=null,raf=0;
+const upd=()=>{raf=0;const s=document.getElementById("ab"),on=v=="maker"&&s&&s.getBoundingClientRect().top>innerHeight-20;
+if(!on){if(b)b.style.display="none";return}
+if(!b){b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Jump down to Save quiz");b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';b.style.cssText="position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:40px;height:40px;border-radius:50%;border:0;padding:0;margin:0;background:#1d4ed8;color:#fff;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(5,13,46,.3);z-index:50;cursor:pointer;display:none";b.onclick=()=>{const t=document.getElementById("ab");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})};document.body.appendChild(b)}
+b.style.display="flex"},
+q=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+addEventListener("scroll",q,true);addEventListener("resize",q);new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true})})();
