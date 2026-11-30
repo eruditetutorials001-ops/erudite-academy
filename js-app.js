@@ -63,7 +63,8 @@ if(a=="inst")return instApp();
 if(a=="out"){sb.auth.signOut().then(()=>{me=null;isAdmin=false;teacher=false;mode="in";v="land";draw()});return}
 if(a=="start")return start();
 if(a=="fdone")return fDone();
-if(a=="opt"){A[i]=+b.dataset.j;const n=i;draw();if(n<N-1)setTimeout(()=>{if(v=="exam"&&i==n){i++;draw()}},350);return}
+if(a=="opt"){if(RV[i])return;A[i]=+b.dataset.j;const n=i,st=SM&&QD.study;if(st)RV[n]=1;draw();if(!st&&n<N-1)setTimeout(()=>{if(v=="exam"&&i==n){i++;draw()}},350);return}
+ if(a=="smode"){SM=!SM;try{localStorage.setItem("ea_sm",SM?"1":"0")}catch(_){}draw(1);return}
 if(a=="calc"){$("#calc").hidden=!$("#calc").hidden;return}
 if(a=="sub"){cfm=1;jmp=0;draw(1);return}if(a=="fin"){cfm=0;return finish()}if(a=="keep"){cfm=0;draw(1);return}if(a=="lback"){lv=0;draw(1);return}if(a=="forf"){lv=0;return finish()}if(a=="flag"||a=="svq"){const L=a=="flag"?FL:SV,f=L.indexOf(i);f<0?L.push(i):L.splice(f,1);draw(1);return}if(a=="cpy"){const t=Q[i].q.replace(/<[^>]*>/g,"").trim();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Question copied"),()=>toast("Could not copy"));return}if(a=="dark"){DK=!DK;try{localStorage.setItem("ea_xd",DK?"1":"0")}catch(_){}draw(1);return}if(a=="cbk"){const f=SV.indexOf(ci);f<0?SV.push(ci):SV.splice(f,1);draw(1);return}if(a=="ccpy"){const t=String(Q[ci].x||"").replace(/<\/?(br|p|div|li)[^>]*>/gi," ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Explanation copied"),()=>toast("Could not copy"));return}if(a=="cjmp"||a=="cjx"){corJ=a=="cjmp"?1:0;draw(1);return}if(a=="cjgo"){corJ=0;ci=k;draw();return}
 if(a=="jmp"||a=="jx"){jmp=a=="jmp"?1:0;draw(1);return}if(a=="jgo"){jmp=0;i=k;draw();return}

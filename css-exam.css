@@ -69,3 +69,13 @@ body.sx{background:#fff}body.sx #app{padding:0;max-width:480px}
 .sn{padding-top:20vh}.sn .okc{font-size:38px;line-height:1}.sn h2{margin-top:18px}.sn>p{margin-top:8px;font-size:12.5px;color:#666}
 .sn small{display:block;margin:26px 0 14px;color:#9a9a9a;font:700 10.5px Figtree,sans-serif;letter-spacing:1.2px}
 .bkb{display:block;width:100%;height:42px;border-radius:14px;border:1.5px solid #9db8ec;background:#e4ecfb;color:#1d5bd8;font:700 13px Figtree,sans-serif;padding:0}
+
+/* Study mode: header button, answer states, explanation */
+.xsm{padding:0 13px}.xsm.on{background:var(--xp);border-color:var(--xp);color:#fff}
+@media (max-width:370px){.xsl{display:none}}
+.xo:disabled{opacity:1;cursor:default}
+.xo.ok{border-color:var(--xg);background:var(--xgs)}.xo.ok em{background:var(--xg);border-color:var(--xg);color:#fff}.xo.ok small{color:var(--xg)}
+.xo.bad{border-color:var(--xr);background:#e5484d1a}.xo.bad em{background:var(--xr);border-color:var(--xr);color:#fff}.xo.bad small{color:var(--xr)}
+.xex{margin:4px 0 6px;padding:13px 14px;border:1.5px solid var(--xl);border-radius:18px;background:var(--xc)}
+.xex b{display:block;margin-bottom:6px;font:800 11px Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--xp)}
+.xex div{font:500 12.5px/1.65 Figtree,sans-serif;color:var(--xt)}
