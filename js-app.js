@@ -4,7 +4,7 @@ async function boot(){const t0=Date.now();await loadList();pend=qid();let u=null
 await new Promise(r=>setTimeout(r,Math.max(0,1100-(Date.now()-t0))));
 if(EXP&&!u){teacher=false;mode="in";v="auth";draw();fpOpen("⏱ This reset link has expired or was already used. Enter your email to get a new one.")}else if(REC&&u){me=u;v="newpw";draw()}else if(u){me=u;await after(1)}else if(pend){teacher=false;mode="in";v="auth";draw()}else{v="land";draw()}
 const h=REC||EXP?location.pathname+location.search:location.href;history.replaceState(null,"",location.pathname+location.search);history.pushState(null,"",h)}
-function draw(kp){const fs=["splash","land","welcome","load","lb","res","cor","sbm","sent","intro","msg"].includes(v)||v=="auth"||v=="newpw",V={splash,land,welcome,msg,admin,load,auth,home,lb,res:rsltView,intro,exam,sbm,sent,cor,maker,newpw,quiz,learn,profile,qa,notif:NF.page,nprefs:NF.prefsPage};document.body.classList.toggle("fs",fs);document.body.classList.toggle("ex",v=="exam");document.body.classList.toggle("nw",["exam","lb","res","cor","load","intro"].includes(v));document.body.classList.toggle("sx",v=="sbm"||v=="sent");document.body.classList.toggle("xd",DK);document.body.classList.toggle("ld",v=="land");const tb=TABS.includes(v),nv=v=="notif"||v=="nprefs";if(tb)lt=v;document.body.classList.toggle("tb",tb||nv);$("#app").innerHTML=fs?V[v]():tb?tbar()+V[v]()+tabs():nv?V[v]()+tabs():'<div class="bh"><span>ERUDITE</span> ACADEMY</div>'+V[v]()+'<div class="ft">ERUDITE ACADEMY</div>';if(v!="exam")$("#calc").hidden=true;if(v=="cor")corFx();if(tb||nv)NF.boot();if(!kp)scrollTo(0,0)}
+function draw(kp){const fs=["splash","land","welcome","load","lb","res","cor","sbm","sent","intro","msg","stbook","strd"].includes(v)||v=="auth"||v=="newpw",V={splash,land,welcome,msg,admin,load,auth,home,lb,res:rsltView,intro,exam,sbm,sent,cor,maker,newpw,quiz,learn,profile,qa,study:SDY.tab,stbook:SDY.book,strd:SDY.read,notif:NF.page,nprefs:NF.prefsPage};document.body.classList.toggle("fs",fs);document.body.classList.toggle("ex",v=="exam");document.body.classList.toggle("nw",["exam","lb","res","cor","load","intro"].includes(v));document.body.classList.toggle("sx",v=="sbm"||v=="sent");document.body.classList.toggle("xd",DK);document.body.classList.toggle("ld",v=="land");const tb=TABS.includes(v),nv=v=="notif"||v=="nprefs";if(tb)lt=v;document.body.classList.toggle("tb",tb||nv);$("#app").innerHTML=fs?V[v]():tb?tbar()+V[v]()+tabs():nv?V[v]()+tabs():'<div class="bh"><span>ERUDITE</span> ACADEMY</div>'+V[v]()+'<div class="ft">ERUDITE ACADEMY</div>';if(v!="exam")$("#calc").hidden=true;if(v=="cor")corFx();if(tb||nv)NF.boot();if(!kp)scrollTo(0,0)}
 window.addEventListener("online",()=>{svq.splice(0).forEach(f=>f().then(ok=>{if(!ok)svq.push(f)}))});
 $("#app").addEventListener("input",e=>{if(!pe||v!="profile")return;if(e.target.id=="psq"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".psr").forEach(r=>r.hidden=!!q&&!r.textContent.toLowerCase().includes(q));return}pdirty()});
 document.addEventListener("change",async e=>{const f=e.target;if(!f||f.id!="qfile"||!f.files||!f.files[0])return;try{qimg=await pic(f.files[0]);if(!okImg(qimg))throw 0;$("#qprev").innerHTML=`<div class="qpv"><img src="${qimg}" alt=""><button data-a="qimgx" aria-label="Remove photo">✕</button></div>`}catch(_){qimg="";toast("Could not use that picture")}});
@@ -22,6 +22,7 @@ $("#app").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)retur
 if(b.dataset.nt!==undefined)return;
 if(PA(a,b))return;
 if(NF.act(a,b))return;
+if(SDY.act(a,b))return;
 if(a=="login"){teacher=false;mode="in";v="auth";return draw()}
 if(a=="signup"){teacher=false;mode="up";v="auth";return draw()}
 if(a=="teacher"){teacher=true;mode="in";v="auth";return draw()}
@@ -81,7 +82,7 @@ else{if(ex=="Error")ex="";ex+=k}
 $("#cd").textContent=ex||"0"};
 window.addEventListener("hashchange",()=>{const id=qid();if(id&&me&&(v=="home"||v=="intro"))openQ(id)});
 const act=a=>$("#app").onclick({target:{closest:()=>({dataset:{a}})}}),keep=()=>history.pushState(null,"",location.href);
-window.addEventListener("popstate",()=>{const fp=$("#fp");if(fp){fp.remove();return keep()}const x={auth:"land",msg:"mback",intro:"tab0",res:"tab0",cor:"res",lb:lbFrom=="res"?"res":"tab0",admin:"tab0",maker:"admin",quiz:"home",learn:"home",profile:"home",notif:"tab0",nprefs:"nback"};
+window.addEventListener("popstate",()=>{const fp=$("#fp");if(fp){fp.remove();return keep()}const x={auth:"land",msg:"mback",intro:"tab0",res:"tab0",cor:"res",lb:lbFrom=="res"?"res":"tab0",admin:"tab0",maker:"admin",quiz:"home",learn:"home",study:"home",stbook:"stup",strd:"stbk",profile:"home",notif:"tab0",nprefs:"nback"};
 if(v=="exam"){if(!confirm("Leave the exam? Your answers will be lost."))return keep();clearInterval(tmr);keep();return act("home")}
 if(v=="cor"&&corJ){corJ=0;keep();return draw(1)}
 if(x[v]){if(v=="maker"&&mkDirty){if(!confirm(LV))return keep();drPut();mkDirty=0}keep();return act(x[v])}
