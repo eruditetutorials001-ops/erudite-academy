@@ -61,6 +61,7 @@ if(a=="qm"){qmenu(b.dataset.q);return}
 if(a=="home"){history.replaceState(null,"",location.pathname+location.search);loadHist().then(()=>{v="home";draw()});return}
 if(a=="inst")return instApp();
 if(a=="out"){sb.auth.signOut().then(()=>{me=null;isAdmin=false;teacher=false;mode="in";v="land";draw()});return}
+if(a=="haopen")return haOpen(k);if(a=="haall"){haAll=!haAll;draw(1);return}
 if(a=="start")return start();
 if(a=="fdone")return fDone();
 if(a=="opt"){if(RV[i])return;A[i]=+b.dataset.j;const n=i,st=SM&&QD.study;if(st)RV[n]=1;draw();if(!st&&n<N-1)setTimeout(()=>{if(v=="exam"&&i==n){i++;draw()}},350);return}
