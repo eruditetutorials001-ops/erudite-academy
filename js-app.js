@@ -23,6 +23,7 @@ if(b.dataset.nt!==undefined)return;
 if(PA(a,b))return;
 if(NF.act(a,b))return;
 if(SDY.act(a,b))return;
+if(typeof NT!="undefined"&&NT.act(a,b))return;
 if(a=="login"){teacher=false;mode="in";v="auth";return draw()}
 if(a=="signup"){teacher=false;mode="up";v="auth";return draw()}
 if(a=="teacher"){teacher=true;mode="in";v="auth";return draw()}
@@ -84,7 +85,7 @@ else{if(ex=="Error")ex="";ex+=k}
 $("#cd").textContent=ex||"0"};
 window.addEventListener("hashchange",()=>{const id=qid();if(id&&me&&(v=="home"||v=="intro"))openQ(id)});
 const act=a=>$("#app").onclick({target:{closest:()=>({dataset:{a}})}}),keep=()=>history.pushState(null,"",location.href);
-window.addEventListener("popstate",()=>{const fp=$("#fp");if(fp){fp.remove();return keep()}const x={auth:"land",msg:"mback",intro:"tab0",res:"tab0",cor:"res",lb:lbFrom=="res"?"res":"tab0",admin:"tab0",maker:"admin",quiz:"home",learn:"home",study:"home",stbook:"stup",strd:"stbk",profile:"home",notif:"tab0",nprefs:"nback"};
+window.addEventListener("popstate",()=>{const fp=$("#fp");if(fp){fp.remove();return keep()}if(typeof NT!="undefined"&&NT.back()){keep();return}const x={auth:"land",msg:"mback",intro:"tab0",res:"tab0",cor:"res",lb:lbFrom=="res"?"res":"tab0",admin:"tab0",maker:"admin",quiz:"home",learn:"home",study:"home",stbook:"stup",strd:"stbk",profile:"home",notif:"tab0",nprefs:"nback"};
 if(v=="exam"){if(!confirm("Leave the exam? Your answers will be lost."))return keep();clearInterval(tmr);keep();return act("home")}
 if(v=="cor"&&corJ){corJ=0;keep();return draw(1)}
 if(x[v]){if(v=="maker"&&mkDirty){if(!confirm(LV))return keep();drPut();mkDirty=0}keep();return act(x[v])}

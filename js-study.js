@@ -16,7 +16,9 @@ function qz(n){const A=typeof QZ!="undefined"&&Array.isArray(QZ)?QZ:[],re=new Re
 const hdr=(back,ico,t,s,right)=>`<header class="sdy-h"><button class="sdy-bk" data-a="${back}" aria-label="Back">${XI(P.bk,20)}</button>${ico?`<span class="sdy-ic">${XI(ico,20)}</span>`:""}<div class="sdy-tt"><b>${T(t)}</b><small>${T(s)}</small></div>${right||""}</header>`;
 function tab(){
   if(!ok())return `<div class="sdy-home"><div class="hh">Study</div><div class="sdy-lk"><span class="sdy-li">${XI(P.lock,26)}</span><b>Study notes are for Erudite students</b><p>The novel summaries are only for students who have an access code.</p></div>${typeof codeBox=="function"?codeBox("Enter your access code to unlock Study."):""}</div>`;
-  return `<div class="sdy-home"><div class="hh">Study</div><p class="sdy-lead">Read the summary first, then test yourself with questions.</p><button class="sdy-bn" data-a="stbook"><span class="sdy-bi">${XI(P.book,24)}</span><span class="sdy-bt"><small>UTME novel</small><b>${T(BOOK.t)}</b><em>${T(BOOK.a)} · ${BOOK.ch.length} chapters</em></span>${XI(P.nx,20)}</button></div>`
+  const nov=`<button class="sdy-bn" data-a="stbook"><span class="sdy-bi">${XI(P.book,24)}</span><span class="sdy-bt"><small>UTME novel</small><b>${T(BOOK.t)}</b><em>${T(BOOK.a)} · ${BOOK.ch.length} chapters</em></span>${XI(P.nx,20)}</button>`;
+  if(typeof NT!="undefined")return NT.home(nov);
+  return `<div class="sdy-home"><div class="hh">Study</div><p class="sdy-lead">Read the summary first, then test yourself with questions.</p>${nov}</div>`
 }
 function book(){
   const rows=BOOK.ch.map(([t,p],i)=>`<button class="sdy-r" data-a="stch" data-k="${i+1}"><span class="sdy-n">${i+1}</span><span class="sdy-x"><b>${T(t)}</b><small>Novel pages ${p}</small></span><i>${XI(P.nx,18)}</i></button>`).join("");
