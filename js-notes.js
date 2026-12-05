@@ -4,7 +4,7 @@
 const NT=(()=>{
 const SUB=[["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["mathematics","Mathematics"],["english","English"]],SN=Object.fromEntries(SUB);
 const IC={physics:'<circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>',chemistry:'<path d="M9.5 3h5M10.5 3v6.2L4.8 18.6A1.6 1.6 0 0 0 6.2 21h11.6a1.6 1.6 0 0 0 1.4-2.4L13.5 9.2V3"/><path d="M7.4 15h9.2"/>',biology:'<path d="M5 19C4.5 10.5 9.5 5 20 4c.5 10.5-5 15.5-15 15z"/><path d="M5 19c3.5-5.5 6.5-8.5 11-11"/>',mathematics:'<path d="M12 4v9M7.5 8.5h9M7.5 19h9"/>',english:'<path d="M12 6.5C10.3 5 7.7 4.2 4 4.2v13c3.7 0 6.3.8 8 2.3 1.7-1.5 4.3-2.3 8-2.3v-13c-3.7 0-6.3.8-8 2.3z"/><path d="M12 6.5v13"/>'};
-const I={b:'<path d="M15 5l-7 7 7 7"/>',n:'<path d="M9 5l7 7-7 7"/>',a:'<path d="M5 12h14M13 6l6 6-6 6"/>',ls:'<path d="M5 7h14M5 12h14M5 17h9"/>',i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',s:'<path d="M18 5H7l6 7-6 7h11"/>',w:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2h.01"/>',ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',im:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/>'};
+const I={b:'<path d="M15 5l-7 7 7 7"/>',n:'<path d="M9 5l7 7-7 7"/>',a:'<path d="M5 12h14M13 6l6 6-6 6"/>',ls:'<path d="M5 7h14M5 12h14M5 17h9"/>',i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',s:'<path d="M18 5H7l6 7-6 7h11"/>',w:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2h.01"/>',ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',im:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/>',bk:'<path d="M7 4h10v16l-5-3.6L7 20z"/>',c0:'<circle cx="12" cy="12" r="9"/>',c1:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'};
 const ls=k=>{try{return localStorage.getItem(k)}catch(_){return null}},T=x=>esc(x==null?"":String(x)),L=a=>Array.isArray(a)?a:[];
 let IDX=null,IST="",NC={},NS={},sw=ls("ea_nt_sw")=="b"?"b":"n",sub=null,cur=null,need=0,px=0,svT=0,U=null;
 /* progress is saved on the phone, one record per account: {p:{id:{p,m,s,n,t}},last:id} */
@@ -13,6 +13,9 @@ sv=()=>{if(!U)return;clearTimeout(svT);svT=0;try{localStorage.setItem(U.k,JSON.s
 SET=()=>{let o={};try{o=JSON.parse(ls("ea_nt_set")||"{}")||{}}catch(_){}return{dk:o.dk?1:0,fs:Math.min(20,Math.max(14,+o.fs||16))}},
 ent=id=>IDX&&IDX.find(x=>x.id==id),
 prog=id=>(st().p||{})[id]||{};
+const isr=id=>L(st().r).includes(id),isb=id=>L(st().b).includes(id),
+nxt=id=>{const e=ent(id);if(!e)return null;const A=IDX.filter(x=>x.subject==e.subject);return A[A.findIndex(x=>x.id==id)+1]||null},
+mkh=on=>XI(on?I.c1:I.c0,20)+(on?"Marked as read":"Mark as read");
 async function loadIdx(force){
   if(IST=="ld"||(IST=="ok"&&!force))return;IST="ld";
   try{const r=await fetch("/notes/index.json",{cache:"no-cache"});if(r.status==404){IDX=[];IST="ok";return}if(!r.ok)throw 0;const j=await r.json(),a=Array.isArray(j)?j:j&&j.notes;if(!Array.isArray(a))throw 0;
@@ -53,11 +56,13 @@ function blk(b,id){
   return""}
 const sec=(s,i,id)=>`<section class="nt-sec" id="nts${i}"><div class="nt-h2"><span class="nt-n">${i+1}</span><h2>${fm(s&&s.heading)}</h2></div>${L(s&&s.blocks).map(b=>blk(b,id)).join("")}</section>`,
 recap=(j,i)=>L(j.recap).length?`<section class="nt-sec" id="nts${i}"><div class="nt-h2"><span class="nt-n">${XI(I.ck,18)}</span><h2>Recap</h2></div><div class="nt-rc"><ul class="nt-ul">${L(j.recap).map(x=>`<li>${fm(x)}</li>`).join("")}</ul></div></section>`:"";
+const endb=(e,id)=>{const rd=isr(id),n=nxt(id);return`<div class="nt-end"><button class="nt-mk${rd?" on":""}" id="ntmk" data-a="ntmk" aria-pressed="${rd}">${mkh(rd)}</button>${n?`<button class="nt-nx" data-a="ntnt" data-q="${T(n.id)}"><span><small>Next topic</small><b>${T(n.short_title||n.title)}</b></span>${XI(I.n,20)}</button>`:`<button class="nt-nx" data-a="ntls"><span><b>Back to ${SN[e.subject]} topics</b></span>${XI(I.ls,20)}</button>`}</div>`},
+aas=S=>`<div class="nt-ov" id="ntaa"><div class="nt-ss"><h3>Reading settings</h3><div class="nt-row c"><span>Text size</span><div class="nt-seg">${[[14,"Small"],[16,"Normal"],[18,"Large"],[20,"Huge"]].map(x=>`<button class="${S.fs==x[0]?"on":""}" data-a="ntfs" data-q="${x[0]}" aria-label="${x[1]}" style="font-size:${x[0]-1}px">A</button>`).join("")}</div></div><div class="nt-row c"><span>Theme</span><div class="nt-seg">${[[0,"Light"],[1,"Dark"]].map(x=>`<button class="${(S.dk?1:0)==x[0]?"on":""}" data-a="ntth" data-q="${x[0]}">${x[1]}</button>`).join("")}</div></div></div></div>`;
 function reader(){
   const e=ent(cur);if(!e)return"";
   const j=NC[cur],S=SET(),s=e.subject,tt=String(j&&j.short_title||e.short_title||j&&j.title||e.title||""),tz=tt.length<=22?25:tt.length<=27?22:tt.length<=34?20:18,secs=j?L(j.sections):[],heads=secs.map(x=>x&&x.heading||"").concat(j&&L(j.recap).length?["Recap"]:[]);
-  const body=j?secs.map((x,i)=>sec(x,i,cur)).join("")+recap(j,secs.length):NS[cur]=="no"?msg("This note is on the way","Check back soon. You can read the other topics meanwhile."):NS[cur]=="off"?msg("Could not load this note","Check your connection and try again.",'<button class="nt-rt" data-a="ntrn">Try again</button>'):'<div class="sk" style="height:26px;width:60%;margin:4px 0 16px"></div><div class="sk" style="height:90px;margin-bottom:12px"></div><div class="sk" style="height:90px;margin-bottom:12px"></div><div class="sk" style="height:90px"></div>';
-  return`<div class="nt-rd${S.dk?" dk":""}" data-s="${s}" style="--nfs:${S.fs}px"><div class="nt-sc" id="ntsc"><div class="nt-top"><button class="nt-ib" data-a="ntclose" aria-label="Back">${XI(I.b,22)}</button><span class="sp"></span><div class="nt-pg" style="--p:0%"><i></i></div></div><header class="nt-hd"><div class="nt-ey">${SN[s]} · Topic ${e.topic_no||(j&&j.topic_no)||""}${j?" · "+mins(j)+" min read":""}</div><h1 class="nt-tt" style="font-size:${tz}px">${T(tt)}</h1>${j&&j.subtitle?`<p class="nt-sbt">${T(j.subtitle)}</p>`:""}</header><div class="nt-sh">${body}</div></div>${j?`<div class="nt-bar"><button class="nt-bs" data-a="ntsheet">${XI(I.ls,18)}Sections</button><button class="nt-bb" id="ntnx" data-a="ntnext">Next section →</button></div><div class="nt-ov" id="ntov"><div class="nt-ss"><h3>Sections</h3>${heads.map((h,i)=>`<button class="nt-si" data-a="ntsec" data-q="${i}"><i>${i+1}</i><span>${fm(h)}</span></button>`).join("")}</div></div>`:""}</div>`}
+  const body=j?secs.map((x,i)=>sec(x,i,cur)).join("")+recap(j,secs.length)+endb(e,cur):NS[cur]=="no"?msg("This note is on the way","Check back soon. You can read the other topics meanwhile."):NS[cur]=="off"?msg("Could not load this note","Check your connection and try again.",'<button class="nt-rt" data-a="ntrn">Try again</button>'):'<div class="sk" style="height:26px;width:60%;margin:4px 0 16px"></div><div class="sk" style="height:90px;margin-bottom:12px"></div><div class="sk" style="height:90px;margin-bottom:12px"></div><div class="sk" style="height:90px"></div>';
+  return`<div class="nt-rd${S.dk?" dk":""}" data-s="${s}" style="--nfs:${S.fs}px"><div class="nt-sc" id="ntsc"><div class="nt-top"><button class="nt-ib" data-a="ntclose" aria-label="Back">${XI(I.b,22)}</button><span class="sp"></span><button class="nt-ib nt-bm${isb(cur)?" on":""}" data-a="ntbm" aria-label="Bookmark" aria-pressed="${isb(cur)}">${XI(I.bk,22)}</button><button class="nt-ib aa" data-a="ntaa" aria-label="Text size and theme">Aa</button><div class="nt-pg" style="--p:0%"><i></i></div></div><header class="nt-hd"><div class="nt-ey">${SN[s]} · Topic ${e.topic_no||(j&&j.topic_no)||""}${j?" · "+mins(j)+" min read":""}</div><h1 class="nt-tt" style="font-size:${tz}px">${T(tt)}</h1>${j&&j.subtitle?`<p class="nt-sbt">${T(j.subtitle)}</p>`:""}</header><div class="nt-sh">${body}</div></div>${j?`<div class="nt-bar"><button class="nt-bs" data-a="ntsheet">${XI(I.ls,18)}Sections</button><button class="nt-bb" id="ntnx" data-a="ntnext">Next section →</button></div><div class="nt-ov" id="ntov"><div class="nt-ss"><h3>Sections</h3>${heads.map((h,i)=>`<button class="nt-si" data-a="ntsec" data-q="${i}"><i>${i+1}</i><span>${fm(h)}</span></button>`).join("")}</div></div>`:""}${aas(S)}</div>`}
 /* ---- Study home and topic list ---- */
 function card(k,w){
   const A=IDX.filter(x=>x.subject==k),m=A.length,R=st().r||[],rd=A.filter(x=>R.includes(x.id)).length,bg=A.filter(x=>prog(x.id).m>.01).length,
@@ -76,7 +81,7 @@ function main(nov){
 function list(k){
   const A=IST=="ok"?IDX.filter(x=>x.subject==k):[],bg=A.filter(x=>prog(x.id).m>.01).length,R=st().r||[],
   rows=A.map((x,i)=>{const p=prog(x.id),r=R.includes(x.id),s=r?"Read":p.m>=.97?"Reached the end":p.m>.01?"In progress · "+Math.round(p.m*100)+"%":"Not started";
-    return`<button class="nt-ti${r?" rd":""}" data-a="ntopen" data-q="${T(x.id)}"><span class="nt-tn">${x.topic_no||i+1}</span><div><b>${T(x.short_title||x.title)}</b><em>${s}</em></div>${XI(I.n,18)}</button>`}).join("");
+    return`<button class="nt-ti${r?" rd":""}" data-a="ntopen" data-q="${T(x.id)}"><span class="nt-tn">${x.topic_no||i+1}</span><div><b>${T(x.short_title||x.title)}</b><em>${s}</em></div>${isb(x.id)?`<span class="nt-bk">${XI(I.bk,16)}</span>`:""}${XI(I.n,18)}</button>`}).join("");
   return`<div class="nt-list" data-s="${k}"><div class="nt-lh"><div class="r"><button class="nt-ib" data-a="ntback" aria-label="Back">${XI(I.b,22)}</button><h2>${SN[k]}</h2><span class="nt-ic">${XI(IC[k],22)}</span></div><small>${A.length?A.length+" topic"+(A.length>1?"s":"")+(bg?" · "+bg+" started":""):"No topics yet"}</small></div>${rows||msg("Notes are on the way","Topics for this subject will appear here soon.")}</div>`}
 function home(nov){
   if(!IST)loadIdx().then(()=>{if(v=="study")draw(1)});
@@ -90,18 +95,32 @@ function tick(){
   const pg=sc.querySelector(".nt-pg");if(pg)pg.style.setProperty("--p",(p*100).toFixed(1)+"%");
   const S=[...sc.querySelectorAll(".nt-sec")];if(!S.length)return;
   const li=lm(sc);let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<=li)k=i});if(end)k=S.length-1;
-  const nx=$("#ntnx");if(nx)nx.textContent=end||S.findIndex(s=>s.getBoundingClientRect().top>li+2)<0?"Back to top ↑":"Next section →";
+  const nx=$("#ntnx");if(nx)nx.textContent=S.findIndex(s=>s.getBoundingClientRect().top>li+2)>=0&&!end?"Next section →":end||mx<=3?"Back to top ↑":"Finish ↓";
   document.querySelectorAll(".nt-si").forEach((b,i)=>b.classList.toggle("on",i==k));
   const d=st(),P=d.p||(d.p={}),o=P[cur];if(p>.005||o){P[cur]={p:+p.toFixed(3),m:+Math.max(p,o&&o.m||0).toFixed(3),s:k,n:S.length,t:Date.now()};d.last=cur;if(!svT)svT=setTimeout(sv,700)}}
 function setup(){
   const sc=$("#ntsc");if(!sc||!cur)return;
-  sc.onscroll=tick;const ov=$("#ntov");if(ov)ov.onclick=e=>{if(e.target===ov)sheet(0)};
+  sc.onscroll=tick;document.querySelectorAll(".nt-ov").forEach(ov=>{ov.onclick=e=>{if(e.target===ov)ov.classList.remove("on")}});
   if(NC[cur]&&need!=null){const mx=sc.scrollHeight-sc.clientHeight;sc.scrollTop=need*Math.max(0,mx);need=null}else if(px)sc.scrollTop=px;
   tick()}
-function sheet(o){const ov=$("#ntov");if(ov)ov.classList.toggle("on",o==null?!ov.classList.contains("on"):!!o)}
+function sheet(o,id){const ov=$(id||"#ntov");if(ov)ov.classList.toggle("on",o==null?!ov.classList.contains("on"):!!o)}
+/* Aa: text size + light/dark, saved in ea_nt_set and applied live (no redraw, the scroll place is kept) */
+function aset(k,x){
+  const o={...SET(),[k]:x};try{localStorage.setItem("ea_nt_set",JSON.stringify(o))}catch(_){}
+  const r=$(".nt-rd"),sc=$("#ntsc");if(!r||!sc)return;
+  const m0=Math.max(0,sc.scrollHeight-sc.clientHeight),f=m0?sc.scrollTop/m0:0;
+  r.classList.toggle("dk",!!o.dk);r.style.setProperty("--nfs",o.fs+"px");
+  r.querySelectorAll("#ntaa .nt-seg button").forEach(b=>b.classList.toggle("on",b.dataset.a=="ntfs"?+b.dataset.q==o.fs:(+b.dataset.q)==(o.dk?1:0)));
+  if(k=="fs")sc.scrollTop=f*Math.max(0,sc.scrollHeight-sc.clientHeight);
+  tick()}
+/* bookmark and read marks live in the account record: b = [ids], r = [ids] */
+function bm(){const d=st(),B=L(d.b),i=B.indexOf(cur),on=i<0;if(on)B.push(cur);else B.splice(i,1);d.b=B;sv();
+  const b=$(".nt-bm");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}}
+function mark(){const d=st(),R=L(d.r),i=R.indexOf(cur),on=i<0;if(on)R.push(cur);else R.splice(i,1);d.r=R;sv();
+  const b=$("#ntmk");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.innerHTML=mkh(on)}}
 function go(i){const sc=$("#ntsc"),s=$("#nts"+i);if(!sc||!s)return;const tb=(sc.querySelector(".nt-top")||{offsetHeight:0}).offsetHeight;sc.scrollTo({top:Math.max(0,s.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-tb-10),behavior:"smooth"})}
 function next(){const sc=$("#ntsc");if(!sc)return;const S=[...sc.querySelectorAll(".nt-sec")],li=lm(sc),mx=sc.scrollHeight-sc.clientHeight,t=S.findIndex(s=>s.getBoundingClientRect().top>li+2);
-  if(t<0||sc.scrollTop>=mx-3)sc.scrollTo({top:0,behavior:"smooth"});else go(t)}
+  if(mx<=3||sc.scrollTop>=mx-3)sc.scrollTo({top:0,behavior:"smooth"});else if(t<0)sc.scrollTo({top:mx,behavior:"smooth"});else go(t)}
 function close(){sv();cur=null;px=0;draw(1)}
 function open(id){
   if(!ent(id))return;cur=id;px=0;const p=prog(id);need=p.p>.02&&p.m<.97?p.p:0;loadNote(id);draw(1)}
@@ -117,13 +136,20 @@ function act(a,b){
   else if(a=="ntsheet")sheet();
   else if(a=="ntsec"){sheet(0);go(+q)}
   else if(a=="ntnext")next();
+  else if(a=="ntaa")sheet(null,"#ntaa");
+  else if(a=="ntfs")aset("fs",Math.min(20,Math.max(14,+q||16)));
+  else if(a=="ntth")aset("dk",+q?1:0);
+  else if(a=="ntbm")bm();
+  else if(a=="ntmk")mark();
+  else if(a=="ntnt"){const n=ent(q);if(n){sv();sub=n.subject;open(q)}}
+  else if(a=="ntls"){const e=ent(cur);if(e)sub=e.subject;close()}
   else if(a=="ntre"){IST="";IDX=null;draw(1)}
   else if(a=="ntrn"){delete NS[cur];draw(1)}
   return 1}
 /* phone back button: close the sheet, then the reader, then the topic list; false = let the app handle it */
 function back(){
   if(v!="study")return false;
-  const ov=$("#ntov");if(ov&&ov.classList.contains("on")){sheet(0);return true}
+  const ov=[...document.querySelectorAll(".nt-ov.on")];if(ov.length){ov.forEach(o=>o.classList.remove("on"));return true}
   if(cur){close();return true}
   if(sub){sub=null;draw();return true}
   return false}

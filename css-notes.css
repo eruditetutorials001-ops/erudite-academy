@@ -96,3 +96,13 @@
 .nt-rt{min-height:44px;margin-top:12px;padding:0 20px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font:700 14px var(--nb)}
 .nt-rd .nt-fi.ph{gap:6px;align-content:center}.nt-rd.dk .nt-fi:not(.ph){background:#fff}
 .nt-h2 h2{font-size:18px}
+
+/* ---- batch 2: Aa sheet, bookmark, end of note, text size on every text block ---- */
+.nt-bm.on{background:#ffffff4d}.nt-bm.on svg *,.nt-bk svg *{fill:currentColor}.nt-bk{flex:none;display:grid;color:var(--m)}
+.nt-row.c{flex-direction:column;align-items:stretch;gap:8px}.nt-row.c .nt-seg button{flex:1;min-width:0;padding:0 6px}
+.nt-end{margin:20px 0 0}.nt-mk svg,.nt-nx svg{flex:none}
+.nt-nx{padding:10px 14px}.nt-nx span{min-width:0}.nt-nx small{display:block;font:800 10.5px var(--nb);letter-spacing:.13em;text-transform:uppercase;opacity:.85}.nt-nx b{display:block;margin-top:2px;font:800 15px/1.3 var(--nh);color:var(--tt)}
+.nt-tx,.nt-es li,.nt-ea{font-size:calc(var(--nfs,16px) - 1px)}.nt-eq{font-size:calc(var(--nfs,16px) - .5px)}
+.nt-tw td{font-size:calc(var(--nfs,16px) - 2px)}.nt-tw th{font-size:calc(var(--nfs,16px) - 3.5px)}.nt-wh{font-size:calc(var(--nfs,16px) - 2.5px)}
+.nt-fn{font-size:calc(var(--nfs,16px) + 2px)}.nt-fr{font-size:calc(var(--nfs,16px) - 2px)}
+.nt-seg button{display:grid;place-items:center;line-height:1}
