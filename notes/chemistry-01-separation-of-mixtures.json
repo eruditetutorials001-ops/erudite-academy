@@ -13,14 +13,14 @@
   ],
   "sections": [
     {
-      "title": "What is tested",
+      "heading": "What is tested",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "JAMB tests how to identify mixtures, distinguish physical and chemical changes, choose a suitable separation method, state its principle, identify the products and judge purity."
         },
         {
-          "type": "list",
+          "t": "list",
           "items": [
             "Elements, compounds and mixtures",
             "Physical and chemical changes",
@@ -32,236 +32,247 @@
       ]
     },
     {
-      "title": "Sublimation",
+      "heading": "Sublimation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Sublimation is the direct change of a solid into vapour without passing through the liquid state. On cooling, the vapour deposits as a solid."
         },
         {
-          "type": "key",
-          "label": "Principle",
+          "t": "key",
           "text": "One component sublimes on heating while the non-sublimable component remains behind."
         },
         {
-          "type": "remember",
+          "t": "remember",
           "text": "BISCAND: Benzoic acid, Iodine, Sal ammoniac (ammonium chloride), Camphor, Anthracene, Naphthalene and Dry ice (solid carbon dioxide)."
         },
         {
-          "type": "example",
-          "text": "Ammonium chloride and sand: heat the mixture; ammonium chloride sublimes and deposits on a cool surface, while sand remains."
+          "t": "example",
+          "q": "Ammonium chloride and sand: heat the mixture; ammonium chloride sublimes and deposits on a cool surface, while sand remains.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "Sublimation starts from a solid; evaporation starts from a liquid."
         }
       ]
     },
     {
-      "title": "Filtration and decantation",
+      "heading": "Filtration and decantation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Filtration separates an insoluble solid from a liquid by passing the mixture through a porous medium such as filter paper."
         },
         {
-          "type": "key",
-          "label": "Products",
+          "t": "key",
           "text": "The solid retained is the residue; the liquid that passes through is the filtrate."
         },
         {
-          "type": "example",
-          "text": "Sand and water: sand is the residue and water is the filtrate. Filtration also removes suspended solids from muddy water."
+          "t": "example",
+          "q": "Sand and water: sand is the residue and water is the filtrate. Filtration also removes suspended solids from muddy water.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Decantation separates a liquid from a settled solid by carefully pouring off the upper liquid. It can also separate immiscible liquid layers."
         },
         {
-          "type": "example",
-          "text": "Allow muddy water to stand, then pour off the clearer water. Oil and water may be decanted, though a separating funnel is better."
+          "t": "example",
+          "q": "Allow muddy water to stand, then pour off the clearer water. Oil and water may be decanted, though a separating funnel is better.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "Ordinary filtration cannot remove dissolved salt from water; dissolved particles pass through filter paper."
         }
       ]
     },
     {
-      "title": "Evaporation and crystallisation",
+      "heading": "Evaporation and crystallisation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Evaporation removes a volatile solvent, leaving a dissolved non-volatile solid behind."
         },
         {
-          "type": "example",
-          "text": "Common salt can be obtained from seawater by evaporation."
+          "t": "example",
+          "q": "Common salt can be obtained from seawater by evaporation.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Simple crystallisation obtains crystals of a dissolved solid from a concentrated solution, commonly by cooling or evaporating some solvent."
         },
         {
-          "type": "example",
-          "text": "Copper(II) sulfate crystals can be obtained by cooling a hot, concentrated solution, then filtering and drying the crystals."
+          "t": "example",
+          "q": "Copper(II) sulfate crystals can be obtained by cooling a hot, concentrated solution, then filtering and drying the crystals.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Fractional crystallisation separates dissolved solids because their solubilities differ, often with temperature. On cooling a suitable saturated solution, the less soluble substance crystallises first."
         },
         {
-          "type": "example",
-          "text": "Potassium nitrate and sodium chloride can be separated by fractional crystallisation because their solubilities change differently with temperature; the sequence depends on conditions."
+          "t": "example",
+          "q": "Potassium nitrate and sodium chloride can be separated by fractional crystallisation because their solubilities change differently with temperature; the sequence depends on conditions.",
+          "steps": []
         }
       ]
     },
     {
-      "title": "Simple and fractional distillation",
+      "heading": "Simple and fractional distillation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Distillation involves vaporising a liquid and condensing its vapour to collect it."
         },
         {
-          "type": "key",
-          "label": "Simple distillation",
+          "t": "key",
           "text": "Used to obtain a pure solvent from a solution, or to separate liquids with widely different boiling points."
         },
         {
-          "type": "example",
-          "text": "Salt solution: water vaporises, condenses and is collected as the distillate; salt remains in the flask."
+          "t": "example",
+          "q": "Salt solution: water vaporises, condenses and is collected as the distillate; salt remains in the flask.",
+          "steps": []
         },
         {
-          "type": "key",
-          "label": "Fractional distillation",
+          "t": "key",
           "text": "Separates miscible liquids with relatively close boiling points. A fractionating column allows repeated vaporisation and condensation."
         },
         {
-          "type": "example",
-          "text": "Crude petroleum is separated into fractions such as refinery gas, petrol, kerosene, diesel and heavier fractions according to boiling ranges."
+          "t": "example",
+          "q": "Crude petroleum is separated into fractions such as refinery gas, petrol, kerosene, diesel and heavier fractions according to boiling ranges.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "For miscible liquids with close boiling points, fractional distillation is preferred to simple distillation."
         }
       ]
     },
     {
-      "title": "Separating funnel and centrifugation",
+      "heading": "Separating funnel and centrifugation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "A separating funnel separates immiscible liquids that form layers. The denser liquid settles at the bottom and is released first through the tap."
         },
         {
-          "type": "example",
-          "text": "Kerosene and water: water is denser and forms the lower layer; kerosene forms the upper layer."
+          "t": "example",
+          "q": "Kerosene and water: water is denser and forms the lower layer; kerosene forms the upper layer.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Centrifugation separates suspended components of different densities by spinning the mixture rapidly. Denser components form a sediment or pellet."
         },
         {
-          "type": "example",
-          "text": "Blood samples can be centrifuged to separate blood cells from plasma."
+          "t": "example",
+          "q": "Blood samples can be centrifuged to separate blood cells from plasma.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "A separating funnel is for immiscible liquids, not salt dissolved in water."
         }
       ]
     },
     {
-      "title": "Sieving and magnetisation",
+      "heading": "Sieving and magnetisation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Sieving separates solid particles of different sizes using a mesh: smaller particles pass through while larger ones are retained."
         },
         {
-          "type": "example",
-          "text": "Sieving gari removes coarse lumps or unwanted larger particles; sand can also be separated from gravel."
+          "t": "example",
+          "q": "Sieving gari removes coarse lumps or unwanted larger particles; sand can also be separated from gravel.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Magnetisation separates a magnetic substance from a non-magnetic substance using a magnet."
         },
         {
-          "type": "example",
-          "text": "Iron filings can be separated from sand or sulphur using a magnet."
+          "t": "example",
+          "q": "Iron filings can be separated from sand or sulphur using a magnet.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "Sieving depends on particle size, not density or solubility."
         }
       ]
     },
     {
-      "title": "Chromatography",
+      "heading": "Chromatography",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Chromatography separates mixture components because they distribute differently between a stationary phase and a moving mobile phase."
         },
         {
-          "type": "key",
-          "label": "Phases",
+          "t": "key",
           "text": "The stationary phase stays in place; the mobile phase moves. In paper chromatography, solvent is the mobile phase and the paper/cellulose system provides the stationary phase."
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "Components migrate at different rates because of different attractions for the two phases and different solubilities in the mobile phase. Polarity can influence these interactions, but it is not the only factor."
         },
         {
-          "type": "example",
-          "text": "Dyes in ink separate on chromatography paper because some travel farther than others in a suitable solvent."
+          "t": "example",
+          "q": "Dyes in ink separate on chromatography paper because some travel farther than others in a suitable solvent.",
+          "steps": []
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "In column chromatography, a solid adsorbent such as silica or alumina is packed into a column. Components are retained to different extents and carried down by the solvent."
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "Do not say chromatography depends only on polarity or gravity. Paper chromatography solvent movement occurs mainly by capillary action."
         }
       ]
     },
     {
-      "title": "Precipitation",
+      "heading": "Precipitation",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "Precipitation occurs when suitable solutions are mixed and an insoluble solid forms. The insoluble solid is called the precipitate."
         },
         {
-          "type": "key",
-          "label": "Principle",
+          "t": "key",
           "text": "A product with very low solubility forms in the solution. Solubility rules help predict whether a precipitate will form."
         },
         {
-          "type": "formula",
-          "text": "AgNO_{3}(aq) + NaCl(aq) → AgCl(s) + NaNO_{3}(aq)"
+          "t": "formula",
+          "name": "",
+          "expr": "AgNO_{3}(aq) + NaCl(aq) → AgCl(s) + NaNO_{3}(aq)",
+          "where": [],
+          "unit": ""
         },
         {
-          "type": "example",
-          "text": "Silver nitrate and sodium chloride solutions form white silver chloride precipitate. Filter it off; sodium nitrate remains in the filtrate."
+          "t": "example",
+          "q": "Silver nitrate and sodium chloride solutions form white silver chloride precipitate. Filter it off; sodium nitrate remains in the filtrate.",
+          "steps": []
         },
         {
-          "type": "trap",
+          "t": "trap",
           "text": "Precipitation is the formation of an insoluble solid from solution; it does not mean an insoluble solid becomes soluble."
         }
       ]
     },
     {
-      "title": "Purity and physical/chemical changes",
+      "heading": "Purity and physical/chemical changes",
       "blocks": [
         {
-          "type": "p",
+          "t": "p",
           "text": "A pure substance has a fixed melting point and, at a given pressure, a fixed boiling point. Impurities commonly lower and broaden a solid's melting range and can raise or broaden its boiling range."
         },
         {
-          "type": "list",
+          "t": "list",
           "items": [
             "Melting point: temperature at which a solid changes to liquid.",
             "Boiling point: temperature at which vapour pressure equals external pressure.",
@@ -269,38 +280,30 @@
           ]
         },
         {
-          "type": "p",
+          "t": "p",
           "text": "A physical change produces no new substance; examples include melting ice and dissolving salt in water. A chemical change produces new substances; examples include rusting iron and burning magnesium."
         },
         {
-          "type": "remember",
+          "t": "remember",
           "text": "Mixtures have variable composition; their components retain many individual properties and can generally be separated physically. A mixture has no single fixed chemical formula."
         }
       ]
-    },
-    {
-      "title": "Recap",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Sublimation — sublimable solid; ammonium chloride and sand.",
-            "Filtration — insoluble solid from liquid; sand and water.",
-            "Decantation — pour off liquid after settling; muddy water.",
-            "Evaporation — remove solvent; obtain salt from seawater.",
-            "Crystallisation — obtain crystals; copper(II) sulfate solution.",
-            "Fractional crystallisation — different solubilities.",
-            "Simple distillation — recover solvent; salt solution.",
-            "Fractional distillation — different boiling ranges; crude oil.",
-            "Separating funnel — immiscible liquids; kerosene and water.",
-            "Centrifugation — density differences during spinning; blood.",
-            "Sieving — particle-size differences; gari.",
-            "Magnetisation — magnetic vs non-magnetic solids; iron and sand.",
-            "Chromatography — different phase affinities; ink dyes.",
-            "Precipitation — form insoluble solid; AgCl."
-          ]
-        }
-      ]
     }
+  ],
+  "recap": [
+    "Sublimation — sublimable solid; ammonium chloride and sand.",
+    "Filtration — insoluble solid from liquid; sand and water.",
+    "Decantation — pour off liquid after settling; muddy water.",
+    "Evaporation — remove solvent; obtain salt from seawater.",
+    "Crystallisation — obtain crystals; copper(II) sulfate solution.",
+    "Fractional crystallisation — different solubilities.",
+    "Simple distillation — recover solvent; salt solution.",
+    "Fractional distillation — different boiling ranges; crude oil.",
+    "Separating funnel — immiscible liquids; kerosene and water.",
+    "Centrifugation — density differences during spinning; blood.",
+    "Sieving — particle-size differences; gari.",
+    "Magnetisation — magnetic vs non-magnetic solids; iron and sand.",
+    "Chromatography — different phase affinities; ink dyes.",
+    "Precipitation — form insoluble solid; AgCl."
   ]
 }
