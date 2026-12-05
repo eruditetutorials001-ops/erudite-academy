@@ -52,6 +52,11 @@
           "steps": []
         },
         {
+          "t": "figure",
+          "id": "sublimation",
+          "caption": "Sublimation: ammonium chloride vapour rises from the heated mixture and deposits on the cool funnel; the sand stays behind."
+        },
+        {
           "t": "trap",
           "text": "Sublimation starts from a solid; evaporation starts from a liquid."
         }
@@ -72,6 +77,11 @@
           "t": "example",
           "q": "Sand and water: sand is the residue and water is the filtrate. Filtration also removes suspended solids from muddy water.",
           "steps": []
+        },
+        {
+          "t": "figure",
+          "id": "filtration",
+          "caption": "Filtration: sand is held back on the filter paper as the residue; water passes through as the filtrate."
         },
         {
           "t": "p",
@@ -137,6 +147,11 @@
           "steps": []
         },
         {
+          "t": "figure",
+          "id": "simple-distillation",
+          "caption": "Simple distillation: the salt solution is heated, water vaporises, condenses in the condenser and is collected as the distillate."
+        },
+        {
           "t": "key",
           "text": "Separates miscible liquids with relatively close boiling points. A fractionating column allows repeated vaporisation and condensation."
         },
@@ -144,6 +159,11 @@
           "t": "example",
           "q": "Crude petroleum is separated into fractions such as refinery gas, petrol, kerosene, diesel and heavier fractions according to boiling ranges.",
           "steps": []
+        },
+        {
+          "t": "figure",
+          "id": "fractional-distillation",
+          "caption": "Fractional distillation: the fractionating column lets the vapour condense and vaporise repeatedly, separating liquids with close boiling points."
         },
         {
           "t": "trap",
@@ -162,6 +182,11 @@
           "t": "example",
           "q": "Kerosene and water: water is denser and forms the lower layer; kerosene forms the upper layer.",
           "steps": []
+        },
+        {
+          "t": "figure",
+          "id": "separating-funnel",
+          "caption": "Separating funnel: the denser liquid (water) forms the lower layer and is run off through the tap."
         },
         {
           "t": "p",
@@ -200,6 +225,11 @@
           "steps": []
         },
         {
+          "t": "figure",
+          "id": "magnetisation",
+          "caption": "Magnetisation: a magnet pulls iron filings out of a mixture with sand."
+        },
+        {
           "t": "trap",
           "text": "Sieving depends on particle size, not density or solubility."
         }
@@ -224,6 +254,11 @@
           "t": "example",
           "q": "Dyes in ink separate on chromatography paper because some travel farther than others in a suitable solvent.",
           "steps": []
+        },
+        {
+          "t": "figure",
+          "id": "chromatography",
+          "caption": "Paper chromatography: the components travel different distances up the paper with the solvent."
         },
         {
           "t": "p",
